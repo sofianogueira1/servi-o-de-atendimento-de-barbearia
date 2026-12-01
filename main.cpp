@@ -36,18 +36,23 @@ void aumentar_memoria(Atendimento *&atendimentos, int &capacidade) {
     capacidade = capacidade * 2;
 }
 
+
 void ordenar(Atendimento *atendimentos, int quantidade) {
 
-    for (int i = 0; i < quantidade - 1; i++) {
-        for (int j = 0; j < quantidade - 1 - i; j++) {
+    for (int i = 1; i < quantidade; i++) {
 
-            if (atendimentos[j].tipo_de_servico > atendimentos[j + 1].tipo_de_servico) {
+        Atendimento auxiliar = atendimentos[i];
 
-                Atendimento auxiliar = atendimentos[j];
-                atendimentos[j] = atendimentos[j + 1];
-                atendimentos[j + 1] = auxiliar;
-            }
+        int j = i - 1;
+
+        while (j >= 0 and atendimentos[j].tipo_de_servico > auxiliar.tipo_de_servico) {
+
+            atendimentos[j + 1] = atendimentos[j];
+
+            j--;
         }
+
+        atendimentos[j + 1] = auxiliar;
     }
 }
 
